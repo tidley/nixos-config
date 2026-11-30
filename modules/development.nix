@@ -22,6 +22,7 @@
     clang
     gnumake
     cmake
+    flutter
     ninja
     pkg-config
     nodejs
