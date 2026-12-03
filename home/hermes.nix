@@ -32,11 +32,12 @@
     '')
   ];
 
-  xdg.desktopEntries.hermes-remote = {
-    name = "Hermes Remote";
+  xdg.desktopEntries."com.nousresearch.hermes" = {
+    name = "Hermes";
     comment = "Connect to Hermes Agent on devbox";
     exec = "/etc/profiles/per-user/tom/bin/hermes-remote";
-    icon = "com.nousresearch.hermes";
+    icon = "hermes";
+    settings.StartupWMClass = "com.nousresearch.hermes";
     terminal = false;
     categories = [ "Development" "Utility" ];
   };
