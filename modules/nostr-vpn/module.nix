@@ -6,6 +6,7 @@ let
 in
 {
   networking.hosts."10.44.138.119" = [ "prox-vpn" "prox.nvpn" "prox.tomdwyer.uk" ];
+  networking.hosts."10.44.36.193" = [ "alby-vpn" "alby.nvpn" "alby-vpn.nvpn" "alby.tomdwyer.uk" ];
 
   environment.systemPackages = [
     nvpn
