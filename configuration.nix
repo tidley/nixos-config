@@ -22,6 +22,7 @@
       ./modules/ivpn.nix
       ./modules/nostr-vpn/module.nix
       ./modules/dictation.nix
+      ./modules/ibus-match-rules
       ./modules/virtualisation.nix
     ];
 

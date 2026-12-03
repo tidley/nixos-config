@@ -10,6 +10,8 @@
     opencode
 
     # Cloud and synchronisation
+    google-cloud-sdk
+    firebase-tools
     megasync
 
     # Bitcoin and Nostr

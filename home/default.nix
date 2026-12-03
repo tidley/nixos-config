@@ -6,6 +6,8 @@
   home.stateVersion = "26.05";
 
   imports = [
+    ./hermes.nix
+    ./shared.nix
     ./gnome.nix
     ./mime.nix
     ./extensions.nix
