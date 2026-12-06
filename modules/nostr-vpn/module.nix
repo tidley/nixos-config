@@ -16,6 +16,10 @@ in
   ];
 
   systemd.services.nvpn-egress-guard = {
+    # Restores durable exit-policy intent before networking, not a snapshot of
+    # the Wi-Fi gateway. Direct mesh-only mode legitimately installs no guard
+    # rules. There is deliberately no ExecStop that releases saved protection.
+    # The daemon reconciles active exit-policy rules itself (see ../VPN-RELIABILITY.md).
     wantedBy = [ "multi-user.target" ];
     description = "Nostr VPN saved egress protection";
 
