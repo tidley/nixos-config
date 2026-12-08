@@ -154,5 +154,9 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
-
+ 
+  # Mitigate AMDGPU display freezes and DMCUB timeouts
+  boot.kernelParams = [
+    "amdgpu.dcdebugmask=0x410"
+  ];
 }
