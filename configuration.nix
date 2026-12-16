@@ -73,6 +73,7 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  services.printing.browsed.enable = false;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
