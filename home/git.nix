@@ -32,7 +32,7 @@
       WorkingDirectory = "%h/nixos-config";
 
       Environment = [
-        "PATH=${lib.makeBinPath [ pkgs.git pkgs.gh pkgs.gitleaks ]}"
+        "PATH=${lib.makeBinPath [ pkgs.git pkgs.gh pkgs.gitleaks pkgs.openssh ]}"
         "GIT_TERMINAL_PROMPT=0"
         "GH_PROMPT_DISABLED=1"
         "GIT_NO_REPLACE_OBJECTS=1"
@@ -63,11 +63,30 @@
           --config ${pkgs.writeText "nixos-gitleaks.toml" "[extend]\nuseDefault = true\n"} \
           --log-opts="--full-history -m --root --no-ext-diff --no-textconv $tip" .
 
-        echo "Security scan passed. Synchronising to GitHub..."
+        echo "Security scan passed."
 
-        git push --no-follow-tags --recurse-submodules=no \
+        status=0
+
+        echo "Synchronising to local Git storage..."
+        if ! GIT_SSH_COMMAND="ssh -i $HOME/.ssh/nixos-config-sync -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10" \
+          git push --no-follow-tags --recurse-submodules=no \
+            ssh://nixos-config-git@10.44.7.247/var/lib/nixos-config-git/nixos-config.git \
+            "$tip:refs/heads/main"; then
+          echo "Local synchronisation failed." >&2
+          status=1
+        fi
+
+        echo "Synchronising to GitHub..."
+        if ! git push --no-follow-tags --recurse-submodules=no \
           https://github.com/tidley/nixos-config.git \
-          "$tip:refs/heads/main"
+          "$tip:refs/heads/main"; then
+          echo "GitHub synchronisation failed." >&2
+          status=1
+        fi
+
+        if [ "$status" -ne 0 ]; then
+          exit "$status"
+        fi
 
         echo "Synchronisation complete."
       ''}";
